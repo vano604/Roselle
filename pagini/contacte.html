@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacte</title>
+
+    <link rel="icon" href="../imagini/logo imag.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/formular.js" defer></script>
+    <script src="../js/galerie.js" defer></script>
+</head>
+
+<body onload="if(!currentUser){ window.location.href='/pagini/inreg.html'; }">
+    <!--header/navbar-->
+    <header>
+        <nav class="navbar section-content">
+            <a href="../index.html#principal" class="nav-logo">
+                <h2 class="logo-text">Roselle</h2>
+            </a>
+            <ul class="nav-menu">
+                <button id="menu-close-button" class="fas fa-times"></button>
+
+                <li class="nav-intem">
+                    <a href="../index.html" class="nav-link">Acasă</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="despre.html" class="nav-link">Despre</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="produse.html" class="nav-link">Produse</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="galerie.html" class="nav-link">Galerie</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="contacte.html" class="nav-link active">Contacte</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="account.html" class="nav-btn">Contul</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="cos.html" class="cosulet">🛒</a>
+                </li> 
+            </ul>
+
+            <button id="menu-open-button" class="fas fa-bars"></button>
+        </nav>
+    </header>
+
+    <main>
+        <!--desper pagina de intrare-->
+        <section id="principal" class="miere-section">
+            <div class="section-content">
+                <div class="miere-details">
+                    <h3 class="subtitle">Contacte</h3>
+                    <p class="description">Pagina Contacte îți pune la dispoziție informațiile necesare pentru a ne
+                        contacta ușor. Aici vei găsi adresa, numărul de telefon, email-ul nostru și un formular prin
+                        care poți trimite un mesaj direct. Suntem gata să răspundem la orice întrebare sau nelămurire!
+                    </p>
+                    <div class="buttons">
+                        <a href="produse.html#menu" class="button order-now">Vezi produsele noastre</a>
+                        <a href="despre.html" class="button contact-us">Află despre noi</a>
+                    </div>
+                </div>
+                <div class="miere-image-wraper">
+                    <img style="border-radius: 50%;" src="../imagini/logo imag.png" alt="miere" class="miere-image">
+                </div>
+            </div>
+        </section>
+
+        <!--contacte-->
+        <section class="section contact-section" id="contact">
+            <h2 class="section-title">Contacte</h2>
+            <div class="section-content">
+                <ul class="contact-info-list">
+                    <li class="contact-info">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <p>Moldova, raionul Soroca, satul Visoca</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-phone"></i>
+                        <p>+373 680 85 237</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-envelope"></i>
+                        <p>posta@gmail.com</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <p>De luni până vineri</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-regular fa-clock"></i>
+                        <p>Orele 08:00 - 18:00</p>
+                    </li>
+
+                </ul>
+
+                <form class="contact-form" method="post"
+                    action="https://script.google.com/macros/s/AKfycbwlXGPCoSeHlP5pJSXaKs0P5Zl-376dFxn7sVbaBPd1bIIen92z3wdd3e7_KJZoIAHOag/exec"
+                    name="contact-form" id="contactForm">
+                    <input type="text" name="name" id="name" placeholder="Nume" class="form-input" required>
+                    <input type="number" name="number" id="number" placeholder="Număr" class="form-input" required>
+                    <input type="email" name="email" placeholder="E-mail" class="form-input" required>
+                    <input type="text" name="adress" id="adress" placeholder="Strada, nr, scara, etaj, ap."
+                        class="form-input" required>
+                    <textarea name="info" id="info" rows="7"
+                        placeholder="Informații adiționale (comandă specială, etc.)" class="form-input"
+                        required>
+                    </textarea>
+                    <input class="button submit-button" type="submit" value="Submit" id="submit" onclick="contSubmit()">
+                </form>
+            </div>
+        </section>
+
+        <!-- mapa -->
+        <section class="section mapa">
+            <h1>Găsiți-ne pe Google Maps</h1>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3259.125783949185!2d27.92860156818905!3d48.2429388721305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2s!4v1739893640625!5m2!1sen!2s"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </section>
+
+        <!--footer-->
+
+        <footer class="footer-section">
+            <div class="section-content">
+                <p class="copyright-text">© <span id="year"></span> Magazin de cosmetică</p>
+
+                <div class="social-link-list">
+                    <a target="_blank" href="https://www.facebook.com" class="social-link"><i
+                            class="fa-brands fa-facebook"></i></a>
+                    <a target="_blank" href="https://www.instagram.com" class="social-link"><i
+                            class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <p>Acest website a fost realizat în cadrul competiției ”Tekwill
+                Junior Ambassadors” organizată de proiectul ”Tekwill în Fiecare Școală” și nu reflectă neapărat opinia
+                proiectului.</p>
+        </footer>
+    </main>
+    <!--link swiper-->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!---->
+
+    <!-- Firebase -->
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+
+
+<script src="../js/main.js"></script>
+</body>
+
+</html>

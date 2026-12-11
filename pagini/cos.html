@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miere</title>
+
+    <link rel="icon" href="../imagini/logo imag.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/formular.js" defer></script>
+    <script src="../js/galerie.js" defer></script>
+</head>
+
+<div id="order-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="inchideComanda()">×</span>
+        <h2>Finalizare comandă</h2>
+
+        <form class="comand" onsubmit="trimiteComanda(event)">
+            <input type="text" placeholder="Nume" required>
+            <input type="tel" placeholder="Telefon" required>
+            <input type="text" placeholder="Adresă" required>
+            
+            <textarea placeholder="Mesaj opțional"></textarea>
+
+            <button type="submit" class="cart-totall" >Trimite comanda</button>
+        </form>
+    </div>
+</div>
+
+<body>
+    <!--header/navbar-->
+    <header>
+        <nav class="navbar section-content">
+            <a href="#principal" class="nav-logo">
+                <h2 class="logo-text">Roselle</h2>
+            </a>
+            <ul class="nav-menu">
+                <button id="menu-close-button" class="fas fa-times"></button>
+
+                <li class="nav-intem">
+                    <a href="../index.html" class="nav-link">Acasă</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="despre.html" class="nav-link">Despre</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="produse.html" class="nav-link">Produse</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="galerie.html" class="nav-link">Galerie</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="contacte.html" class="nav-link">Contacte</a>
+                </li>
+                <li class="nav-intem">
+                    <a href="account.html" class="nav-btn">Contul</a>
+                </li>
+            </ul>
+
+            <button id="menu-open-button" class="fas fa-bars"></button>
+        </nav>
+    </header>
+
+    <main>
+        <!--desper pagina de intrare-->
+        <section id="principal" class="miere-section">
+            <div class="section-content">
+                <div class="miere-details">
+                    
+                    <h3 class="subtitle">Aici poți finaliza cumpărăturile</h3>
+                    
+                    
+                </div>
+                <div class="miere-image-wraper">
+                    <img style="border-radius: 50%; width: 400px;" src="../imagini/logo imag.png" alt="miere" class="miere-image">
+                </div>
+            </div>
+        </section>
+            <section class="cart-page">
+                <h2>Produsele alese</h2>
+                <ul id="cart-list"></ul>
+                <p id="cart-total"></p>
+            </section>
+        <p id="cart-total"></p>
+        <button class="cart-totall" onclick="deschideComanda()">Finalizează comanda</button>
+
+    <!-- footer -->
+    <footer>
+        <div class="footer-container">
+            <!-- Informații despre companie -->
+            <div class="footer-section">
+                <h3>Despre Noi</h3>
+                <p>Produse cosmetice atent selectate, create pentru frumusețea și îngrijirea ta, alese cu drag pentru tine. ✨💗</p>
+            </div>
+        
+
+        <!--footer-->
+
+        <footer class="footer-section">
+            <div class="section-content">
+                <p class="copyright-text">© <span id="year"></span> Magazin de cosmetică</p>
+
+                <div class="social-link-list">
+                    <a target="_blank" href="https://www.facebook.com" class="social-link"><i
+                            class="fa-brands fa-facebook"></i></a>
+                    <a target="_blank" href="https://www.instagram.com" class="social-link"><i
+                            class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <p>Acest website a fost realizat în cadrul competiției ”Tekwill
+                Junior Ambassadors” organizată de proiectul ”Tekwill în Fiecare Școală” și nu reflectă neapărat opinia
+                proiectului.</p>
+        </footer>
+    </main>
+
+    <!--link swiper-->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!---->
+    <script src="../js/main.js"></script>
+    <script src="../js/cosul.js"></script>
+<script>
+    afiseazaCos(); // afișează produsele când intri pe pagina coș
+</script>
+
+</body>
+
+</html>
