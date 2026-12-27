@@ -1,4 +1,4 @@
-// Firebase
+// Inițializarea conexiunii cu Firebase
 const firebaseConfig = {
   apiKey: "AIzaSyAL6fva7-4fF_fEthHkwtzVfKslupE9H0k",
   authDomain: "roselle-8a050.firebaseapp.com",
@@ -11,14 +11,14 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const database = firebase.database();
 
-// Admin
+// Lista conturilor de administrator predefinite
 let predefinedUsers = [
     {name:"Vanovich667_ADM", password:"15fev1215fev12", avatar:"https://static.vecteezy.com/system/resources/thumbnails/019/194/935/small_2x/global-admin-icon-color-outline-vector.jpg", role:"admin"},
     {name:"Anastellaa_ADM", password:"anastasiajosan123", avatar:"https://static.vecteezy.com/system/resources/thumbnails/019/194/935/small_2x/global-admin-icon-color-outline-vector.jpg", role:"admin"}
     
 ];
 
-// Adauga pe admini, daca ei nu sunt
+// Adăugăm administratorii în baza de date dacă nu există deja
 predefinedUsers.forEach(admin => {
     database.ref('users').orderByChild('name').equalTo(admin.name).once('value')
     .then(snapshot => {
@@ -30,16 +30,16 @@ predefinedUsers.forEach(admin => {
 
 let currentUser = JSON.parse(localStorage.getItem('currentUser') || "null");
 
-// daca e dama inregistrat
+// Verificăm dacă utilizatorul este deja autentificat
 if(currentUser){
     window.location.href='../index.html';
 }
 
-// schimba form
+// Comutăm între formularele de autentificare și înregistrare
 function showLoginBox(){document.getElementById('registerBox').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('formTitle').innerText="Autentificare";}
 function showRegisterBox(){document.getElementById('registerBox').style.display='block';document.getElementById('loginBox').style.display='none';document.getElementById('formTitle').innerText="Inregistrare";}
 
-// registrare
+// Funcția de înregistrare a unui utilizator nou
 function registerUser(){
     const name=document.getElementById('regUsername').value.trim();
     const pass1=document.getElementById('regPassword').value;
@@ -63,7 +63,7 @@ function registerUser(){
             database.ref('users').push(newUser).then(()=>{
                 currentUser=newUser;
                 localStorage.setItem('currentUser', JSON.stringify(currentUser));
-                // Сохраняем сессию в Firebase
+                // Salvăm sesiunea utilizatorului în Firebase
                 database.ref('currentSessions/'+name).set(true);
                 window.location.href='../index.html';
             }).catch(err=>alert("Erroare: "+err.message));
@@ -72,12 +72,12 @@ function registerUser(){
     reader.readAsDataURL(fileInput.files[0]);
 }
 
-// intrare
+// Funcția de autentificare a utilizatorului
 function loginUser(){
     const name=document.getElementById('loginUsername').value.trim();
     const pass=document.getElementById('loginPassword').value;
 
-    // admin
+    // Verificăm dacă datele corespund unui cont de administrator
     let adminUser = predefinedUsers.find(u=>u.name===name && u.password===pass);
     if(adminUser){
         currentUser=adminUser;
@@ -94,7 +94,7 @@ function loginUser(){
 
         currentUser = user;
         localStorage.setItem('currentUser', JSON.stringify(currentUser));
-        // salveaza sesia
+        // Salvăm sesiunea utilizatorului
         database.ref('currentSessions/'+name).set(true);
         window.location.href='../index.html';
     }).catch(err=>alert("Eroare de conectare: "+err.message));
@@ -114,7 +114,7 @@ function mobileMenu() {
 
 
 
-// Форма отзывов
+// Afișăm formularul pentru recenzii
 function showReviewBox(){
     document.getElementById('registerBox').style.display='none';
     document.getElementById('loginBox').style.display='none';
@@ -125,40 +125,40 @@ function showReviewBox(){
     showFirebaseMail();
 }
 
-// Авто отображение
+// Afișăm automat secțiunea potrivită în funcție de autentificare
 window.onload=function(){
     if(currentUser) showReviewBox();
     else showLoginBox();
 };
 
-// Добавление отзыва
+// Funcția de adăugare a unei recenzii
 function addReview() {
-    if (!currentUser) return alert("Dumneavoastra nu sunteți autorizati"); // 1. Проверка авторизации
+    if (!currentUser) return alert("Dumneavoastra nu sunteți autorizati"); // 1. Verificăm dacă utilizatorul este autentificat
 
     const input = document.getElementById("reviewInput");
     const text = input.value.trim();
 
-    if (!text) return alert("Scrieți recenzia"); // 2. Проверка текста
+    if (!text) return alert("Scrieți recenzia"); // 2. Verificăm dacă textul recenziei este completat
 
-    // 3. Создаём объект отзыва
+    // 3. Creăm obiectul care conține datele recenziei
     const review = {
         name: currentUser.name,
         avatar: currentUser.avatar,
         text: text,
-        role: currentUser.role, // сохраняем роль
+        role: currentUser.role, // Păstrăm rolul utilizatorului în recenzie
         likes: [],
         dislikes: [],
         timestamp: Date.now()
     };
 
-    // 4. Сохраняем отзыв в Firebase
+    // 4. Salvăm recenzia în Firebase
     const newReviewKey = firebase.database().ref().child('reviews').push().key;
     const updates = {};
     updates['/reviews/' + newReviewKey] = review;
 
     firebase.database().ref().update(updates)
         .then(() => {
-            // 5. Очищаем поле ввода и обновляем список
+            // 5. Golim câmpul de text și actualizăm lista recenziilor
             input.value = "";
             showReviews();
         })
@@ -166,7 +166,7 @@ function addReview() {
 }
 
 
-// Показ отзывов
+// Afișăm recenziile salvate
 function showReviews(){
     const div = document.getElementById("reviewsList");
     div.innerHTML = "Încarcarea recenziilor...";
@@ -209,7 +209,7 @@ function showReviews(){
     }).catch(err=>{div.innerHTML="Erroare în încarcarea a recenzilor: "+err.message;});
 }
 
-// Лайки / Дизлайки
+// Gestionăm reacțiile pozitive și negative la recenzii
 function toggleFirebaseLike(key,type){
     const reviewRef = firebase.database().ref('reviews/'+key);
     reviewRef.once('value').then(snapshot=>{
@@ -235,12 +235,12 @@ function toggleFirebaseLike(key,type){
     });
 }
 
-// Удаление отзыва
+// Gestionăm ștergerea unei recenzii
 function deleteFirebaseReview(key){
     firebase.database().ref('reviews/'+key).remove().then(()=>showReviews()).catch(err=>alert("Ошибка: "+err.message));
 }
 
-// Письма
+// Gestionăm mesajele din cont
 function sendFirebaseMail(){
     if(currentUser.role!=="admin") return alert("Numai administratorul poate scrie scrisori");
 
@@ -304,7 +304,7 @@ function toggleMail(){
 }
 
 
-// Авто отображение
+// Afișăm automat secțiunea potrivită în funcție de autentificare
 window.onload=function(){
     if(currentUser) showReviewBox();
     else showLoginBox();
