@@ -1,14 +1,15 @@
 /* Filtrarea produselor Roselle */
-// Așteptăm încărcarea catalogului înainte de a identifica produsele și controalele de filtrare.
+
+// Așteptăm încărcarea paginii înainte de a inițializa filtrele catalogului.
 document.addEventListener("DOMContentLoaded", () => {
-    // Identificăm lista catalogului; dacă pagina nu conține catalogul, nu continuăm.
+    // Identificăm lista produselor. Pe alte pagini scriptul nu face nimic.
     const lista = document.querySelector(".menu-section.produse .menu-list");
     if (!lista) return;
 
-    // Memorăm cardurile produselor pentru a le putea filtra fără să le reconstruim.
+    // Memorăm cardurile pentru a le filtra fără să le reconstruim.
     const produse = Array.from(lista.querySelectorAll(":scope > .menu-item"));
 
-    // Clasificarea produselor din catalog: categorie și tip.
+    // Stabilim categoria și tipul fiecărui produs.
     const clasificare = {
         "rimel": ["Machiaj", "Ochi"],
         "ruj": ["Machiaj", "Buze"],
@@ -24,11 +25,11 @@ document.addEventListener("DOMContentLoaded", () => {
         "gel pentru sprancene": ["Machiaj", "Ochi"],
         "primer pentru machiaj": ["Machiaj", "Față"],
         "spray de fixare": ["Machiaj", "Față"],
-        "bază pentru gene": ["Machiaj", "Ochi"],
+        "baza pentru gene": ["Machiaj", "Ochi"],
         "crema hidratanta": ["Îngrijirea tenului", "Îngrijire"],
         "ser facial": ["Îngrijirea tenului", "Îngrijire"],
         "apa micelara": ["Îngrijirea tenului", "Îngrijire"],
-        "gel de curățare": ["Îngrijirea tenului", "Îngrijire"],
+        "gel de curatare": ["Îngrijirea tenului", "Îngrijire"],
         "masca faciala": ["Îngrijirea tenului", "Îngrijire"],
         "oglinda cosmetica": ["Accesorii", "Accesorii"],
         "pensule pentru machiaj": ["Accesorii", "Accesorii"],
@@ -37,18 +38,21 @@ document.addEventListener("DOMContentLoaded", () => {
         "ondulator de gene": ["Accesorii", "Accesorii"]
     };
 
-    // Uniformizăm literele și diacriticele pentru cautări și potriviri consecvente.
-    const normalizare = text => text
+    // Eliminăm diferențele dintre litere mari, mici și diacritice.
+    const normalizare = text => String(text || "")
         .toLocaleLowerCase("ro")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .trim();
 
-    // Pentru fiecare card extragem numele și prețul și atașăm categoria și tipul corespunzător.
+    // Salvăm numele, prețul, categoria și tipul în atributele fiecărui card.
     produse.forEach(card => {
         const titlu = card.querySelector(".name")?.textContent.trim() || "";
         const pretText = card.querySelector(".pret")?.textContent || "";
-        const pret = Number((pretText.match(/[\d.,]+/) || ["0"])[0].replace(",", "."));
+        const potrivirePret = pretText.match(/[\d.,]+/);
+        const pret = potrivirePret
+            ? Number(potrivirePret[0].replace(",", "."))
+            : 0;
         const date = clasificare[normalizare(titlu)] || ["Altele", "Altele"];
 
         card.dataset.nume = normalizare(titlu);
@@ -57,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
         card.dataset.tip = date[1];
     });
 
-    // Preluăm panoul și toate câmpurile sale de filtrare.
+    // Preluăm panoul de filtrare și controalele sale.
     const panou = document.getElementById("filtre-produse");
     if (!panou) return;
 
@@ -69,8 +73,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const resetare = panou.querySelector("#elimina-filtre");
     const rezultat = document.getElementById("rezultate-filtrare");
 
-    // Aplicăm simultan criteriile introduse și ascundem cardurile care nu corespund.
-    function aplicaFiltre() {
+    // Verificăm existența tuturor controalelor înainte de a le folosi.
+    if (!cautare || !pretMinim || !pretMaxim || !categorie || !tip || !resetare || !rezultat) {
+        console.error("Panoul de filtrare nu conține toate câmpurile necesare.");
+        return;
+    }
+
+    // Aplicăm toate criteriile de filtrare simultan.
     function aplicaFiltre() {
         const termen = normalizare(cautare.value);
         const minim = pretMinim.value === "" ? null : Number(pretMinim.value);
@@ -79,38 +88,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
         produse.forEach(card => {
             const pret = Number(card.dataset.pret);
-            const potrivire =
+            const sePotriveste =
                 card.dataset.nume.includes(termen) &&
                 (minim === null || pret >= minim) &&
                 (maxim === null || pret <= maxim) &&
                 (!categorie.value || card.dataset.categorie === categorie.value) &&
                 (!tip.value || card.dataset.tip === tip.value);
 
-            card.hidden = !potrivire;
-            if (potrivire) vizibile++;
+            card.hidden = !sePotriveste;
+            if (sePotriveste) vizibile++;
         });
 
+        // Actualizăm mesajul cu numărul produselor găsite.
         rezultat.textContent = vizibile === 1
             ? "A fost găsit 1 produs"
             : `Au fost găsite ${vizibile} produse`;
+
         lista.classList.toggle("filtrare-fara-rezultate", vizibile === 0);
     }
 
-    // Reaplicăm filtrarea ori de câte ori utilizatorul schimbă un câmp.
+    // Reaplicăm filtrele la fiecare modificare a câmpurilor.
     [cautare, pretMinim, pretMaxim, categorie, tip].forEach(control => {
-        control.addEventListener(control.tagName === "INPUT" ? "input" : "change", aplicaFiltre);
+        const eveniment = control.tagName === "INPUT" ? "input" : "change";
+        control.addEventListener(eveniment, aplicaFiltre);
     });
 
-    // Butonul de resetare golește toate câmpurile și readuce toate produsele în catalog.
+    // Resetăm toate câmpurile și afișăm din nou întregul catalog.
     resetare.addEventListener("click", () => {
         cautare.value = "";
         pretMinim.value = "";
         pretMaxim.value = "";
         categorie.value = "";
         tip.value = "";
+
         aplicaFiltre();
         cautare.focus();
     });
 
+    // Afișăm inițial toate produsele și numărul lor.
     aplicaFiltre();
 });
