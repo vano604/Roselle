@@ -1,11 +1,14 @@
+// Încărcăm coșul salvat în browser; dacă nu există, pornim cu un coș gol.
 let cos = JSON.parse(localStorage.getItem("cos") || "[]");
-const cantitatiTemporare = {};
+// Păstrăm separat cantitățile selectate pe carduri până când utilizatorul confirmă adăugarea.
 
+// Salvează coșul în localStorage și actualizează numărul afișat lângă pictograma coșului.
 function salveazaCos() {
     localStorage.setItem("cos", JSON.stringify(cos));
     actualizeazaContor();
 }
 
+// Calculează numărul total de bucăți din coș și îl afișează în indicatorul din meniu.
 function actualizeazaContor() {
     const total = cos.reduce((s, p) => s + (Number(p.cantitate) || 0), 0);
     const el = document.getElementById("cart-count");
@@ -13,12 +16,13 @@ function actualizeazaContor() {
 }
 
 // Primul clic doar selectează cantitatea. Coșul se actualizează la Confirmă.
+// Pornește selectarea cantității pentru un produs; coșul se modifică doar după confirmare.
 function adaugaProdus(nume, pret, img) {
     if (cantitatiTemporare[nume] == null) cantitatiTemporare[nume] = 1;
     actualizeazaControaleProduse();
 }
 
-function schimbaCantitateTemporara(nume, diferenta) {
+// Mărește sau micșorează cantitatea selectată pe card, fără să salveze încă în coș.
     const urmatoare = (cantitatiTemporare[nume] || 1) + diferenta;
     if (urmatoare < 1) {
         delete cantitatiTemporare[nume];
@@ -28,7 +32,7 @@ function schimbaCantitateTemporara(nume, diferenta) {
     actualizeazaControaleProduse();
 }
 
-function confirmaProdus(nume, pret, img) {
+// Adaugă produsul confirmat în coș sau mărește cantitatea dacă produsul există deja.
     const cantitate = cantitatiTemporare[nume];
     if (!cantitate) return;
 
@@ -45,7 +49,7 @@ function confirmaProdus(nume, pret, img) {
     actualizeazaControaleProduse();
 }
 
-function actualizeazaControaleProduse() {
+// Actualizează butoanele fiecărui card: «Adaugă în coș» sau selectorul de cantitate și «Confirmă».
     document.querySelectorAll(".menu-list .menu-item").forEach(card => {
         const nume = card.querySelector(".name")?.textContent.trim();
         const imagine = card.querySelector(".menu-image")?.getAttribute("src");
@@ -97,7 +101,7 @@ function actualizeazaControaleProduse() {
     });
 }
 
-document.addEventListener("click", function(event) {
+// Gestionăm clicurile pe controalele produselor printr-un singur eveniment delegat.
     const buton = event.target.closest("[data-action]");
     if (!buton) return;
     const zona = buton.closest(".adauga");
@@ -114,7 +118,7 @@ document.addEventListener("click", function(event) {
 });
 
 // afișează produsele din coș
-function afiseazaCos() {
+// Construiește lista produselor din coș și calculează suma preț × cantitate.
     const lista = document.getElementById("cart-list");
     const totalEl = document.getElementById("cart-total");
 
@@ -150,7 +154,7 @@ function afiseazaCos() {
 
 // sterge produsele din cos
 
-function stergeProdus(index) {
+// Scade o bucată din produsul selectat sau elimină produsul dacă a rămas o singură bucată.
     if(!cos[index]) return;
 
     if(cos[index].cantitate > 1){
@@ -165,11 +169,11 @@ function stergeProdus(index) {
 
 
 // deschide / închide fereastra
-function deschideCos() {
+// Deschide fereastra cu detaliile coșului.
     document.getElementById("cart-modal").style.display = "block";
  }
 
-function inchideCos() {
+// Închide fereastra coșului.
     document.getElementById("cart-modal").style.display = "none";
 }
 
@@ -190,13 +194,13 @@ function actualizeazaContor() {
 
 
 
-function maresteCantitate(index){
+// Mărește cantitatea unui produs deja adăugat în coș.
     cos[index].cantitate++;
     salveazaCos();
     afiseazaCos();
 }
 
-function scadeCantitate(index){
+// Micșorează cantitatea unui produs sau îl elimină dacă ajunge la zero.
     if(cos[index].cantitate > 1){
         cos[index].cantitate--;
     } else {
@@ -207,7 +211,7 @@ function scadeCantitate(index){
 }
 
 
-window.addEventListener("DOMContentLoaded", function() {
+// La încărcarea paginii, actualizăm indicatorul, controalele produselor și conținutul coșului.
     actualizeazaContor();
     actualizeazaControaleProduse();
     if (document.getElementById("cart-list")) {
@@ -216,7 +220,7 @@ window.addEventListener("DOMContentLoaded", function() {
 });
 
 
-function deschideComanda(){
+// Deschide formularul de comandă numai dacă există cel puțin un produs în coș.
     if(cos.length === 0){
         alert("Coșul este gol!");
         return;
@@ -224,11 +228,11 @@ function deschideComanda(){
     document.getElementById("order-modal").style.display = "block";
 }
 
-function inchideComanda(){
+// Închide fereastra formularului de comandă.
     document.getElementById("order-modal").style.display = "none";
 }
 
-function trimiteComanda(e){
+// Oprește trimiterea HTML implicită, afișează confirmarea și golește coșul local.
     e.preventDefault();
 
     alert("Comanda a fost trimisă!");
