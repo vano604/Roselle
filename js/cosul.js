@@ -200,6 +200,7 @@ function scadeCantitate(index){
 
 
 window.addEventListener("DOMContentLoaded", function() {
+    actualizeazaContor();
     actualizeazaControaleProduse();
     if (document.getElementById("cart-list")) {
         afiseazaCos();
