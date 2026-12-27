@@ -667,9 +667,7 @@ header .navbar {
 /* Butonul Confirmă are stilul celorlalte butoane */
 .menu-section .menu-list .menu-item .confirm-cart-btn {
     display: block;
-    margin: 10px auto 0;
-
-    margin: 0;
+    margin: 7px auto 0;
     border: 0;
     background-color: #3b5a78;
     color: #6aa6ff;
