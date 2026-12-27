@@ -1,67 +1,110 @@
-let cos = JSON.parse(localStorage.getItem("cos")) || [];
-actualizeazaContor();
+let cos = JSON.parse(localStorage.getItem("cos") || "[]");
+const cantitatiTemporare = {};
 
-// Adaugă automat prima bucată și apoi permite modificarea cantității.
-function adaugaProdus(nume, pret, img) {
-    schimbaCantitateProdus(nume, pret, img, 1);
+function salveazaCos() {
+    localStorage.setItem("cos", JSON.stringify(cos));
+    actualizeazaContor();
 }
 
-function schimbaCantitateProdus(nume, pret, img, diferenta) {
-    let produs = cos.find(p => p.nume === nume);
+function actualizeazaContor() {
+    const total = cos.reduce((s, p) => s + (Number(p.cantitate) || 0), 0);
+    const el = document.getElementById("cart-count");
+    if (el) el.innerText = total;
+}
 
-    if (!produs && diferenta > 0) {
-        cos.push({ nume, pret, img, cantitate: 1 });
-    } else if (produs) {
-        produs.cantitate += diferenta;
-        if (produs.cantitate <= 0) {
-            cos = cos.filter(p => p.nume !== nume);
-        }
+// Primul clic doar selectează cantitatea. Coșul se actualizează la Confirmă.
+function adaugaProdus(nume, pret, img) {
+    if (cantitatiTemporare[nume] == null) cantitatiTemporare[nume] = 1;
+    actualizeazaControaleProduse();
+}
+
+function schimbaCantitateTemporara(nume, diferenta) {
+    const urmatoare = (cantitatiTemporare[nume] || 1) + diferenta;
+    if (urmatoare < 1) {
+        delete cantitatiTemporare[nume];
+    } else {
+        cantitatiTemporare[nume] = urmatoare;
+    }
+    actualizeazaControaleProduse();
+}
+
+function confirmaProdus(nume, pret, img) {
+    const cantitate = cantitatiTemporare[nume];
+    if (!cantitate) return;
+
+    const produs = cos.find(p => p.nume === nume);
+    if (produs) {
+        produs.cantitate = (Number(produs.cantitate) || 0) + cantitate;
+    } else {
+        cos.push({ nume, pret, img, cantitate });
     }
 
+    delete cantitatiTemporare[nume];
     salveazaCos();
     actualizeazaControaleProduse();
 }
 
 function actualizeazaControaleProduse() {
-    document.querySelectorAll(".menu-list .menu-item .adauga").forEach(zona => {
-        const card = zona.closest(".menu-item");
-        const nume = card?.querySelector(".name")?.textContent.trim();
-        const imagine = card?.querySelector(".menu-image")?.getAttribute("src");
-        const pretText = card?.querySelector(".pret")?.textContent || "";
-        const potrivirePret = pretText.match(/\d+(?:[.,]\d+)?/);
+    document.querySelectorAll(".menu-list .menu-item").forEach(card => {
+        const nume = card.querySelector(".name")?.textContent.trim();
+        const imagine = card.querySelector(".menu-image")?.getAttribute("src");
+        const pretText = card.querySelector(".pret")?.textContent || "";
+        const potrivirePret = pretText.match(/\\d+(?:[.,]\\d+)?/);
         const pret = potrivirePret ? Number(potrivirePret[0].replace(",", ".")) : 0;
-
         if (!nume || !imagine) return;
 
-        const produs = cos.find(p => p.nume === nume);
+        let zona = card.querySelector(".adauga");
+        if (!zona) {
+            zona = document.createElement("div");
+            zona.className = "adauga";
+            card.appendChild(zona);
+        }
+        // Elimină butonul vechi din interiorul imaginii la produsele legacy.
+        card.querySelectorAll(".info > .cumpar").forEach(el => el.remove());
+
+        const cantitate = cantitatiTemporare[nume];
         zona.innerHTML = "";
 
-        if (produs) {
+        if (cantitate != null) {
             const control = document.createElement("div");
             control.className = "product-quantity";
             control.innerHTML = `
-                ${produs.cantitate > 1 ? '<button type="button" class="quantity-btn" aria-label="Scade cantitatea">−</button>' : ''}
-                <span class="quantity-value">${produs.cantitate}</span>
-                <button type="button" class="quantity-btn" aria-label="Mărește cantitatea">+</button>
+                ${cantitate > 1 ? '<button type="button" class="quantity-btn" data-action="minus">−</button>' : ''}
+                <span class="quantity-value">${cantitate}</span>
+                <button type="button" class="quantity-btn" data-action="plus">+</button>
+                <button type="button" class="cumpar confirm-cart-btn" data-action="confirm">Confirmă</button>
             `;
-
-            const minus = control.querySelector(".quantity-btn[aria-label='Scade cantitatea']");
-            const plus = control.querySelector(".quantity-btn[aria-label='Mărește cantitatea']");
-            if (minus) {
-                minus.addEventListener("click", () => schimbaCantitateProdus(nume, produs.pret, imagine, -1));
-            }
-            plus.addEventListener("click", () => schimbaCantitateProdus(nume, produs.pret, imagine, 1));
             zona.appendChild(control);
         } else {
             const buton = document.createElement("button");
             buton.type = "button";
             buton.className = "cumpar product-cart-control";
             buton.textContent = "Adaugă în coș";
-            buton.addEventListener("click", () => schimbaCantitateProdus(nume, pret, imagine, 1));
+            buton.dataset.action = "start";
             zona.appendChild(buton);
         }
+
+        zona.dataset.productName = nume;
+        zona.dataset.productPrice = String(pret);
+        zona.dataset.productImage = imagine;
     });
 }
+
+document.addEventListener("click", function(event) {
+    const buton = event.target.closest("[data-action]");
+    if (!buton) return;
+    const zona = buton.closest(".adauga");
+    if (!zona) return;
+
+    const nume = zona.dataset.productName;
+    const pret = Number(zona.dataset.productPrice) || 0;
+    const img = zona.dataset.productImage;
+
+    if (buton.dataset.action === "start") adaugaProdus(nume, pret, img);
+    if (buton.dataset.action === "plus") schimbaCantitateTemporara(nume, 1);
+    if (buton.dataset.action === "minus") schimbaCantitateTemporara(nume, -1);
+    if (buton.dataset.action === "confirm") confirmaProdus(nume, pret, img);
+});
 
 // afișează produsele din coș
 function afiseazaCos() {
