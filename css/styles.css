@@ -2431,3 +2431,53 @@ section.mapa iframe {
 .account-section {
     background: #1E2D41;
 }
+
+
+/* Asezarea contului: profil in stanga, scrisori in dreapta */
+.account-section .account-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.account-section .profile {
+    flex-direction: column;
+    text-align: center;
+    min-width: 0;
+    position: sticky;
+    top: 110px;
+}
+.account-section .profile-info {
+    align-items: center;
+}
+.account-section .account-letters {
+    min-width: 0;
+    text-align: left;
+}
+.account-section .account-letters .sectionadm1 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    padding: 24px;
+    border-radius: 15px;
+    background: #416D93;
+    color: #fff;
+}
+.account-section .account-letters .sectionadm1 h3 {
+    color: #fff;
+}
+.account-section .account-letters .admtexta,
+.account-section .account-letters .inp-adm {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+@media screen and (max-width: 760px) {
+    .account-section .account-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+    .account-section .profile {
+        position: static;
+    }
+}
