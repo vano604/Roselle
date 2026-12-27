@@ -3,6 +3,7 @@
 // FIREBASE
 // ========================================
 
+// Datele de configurare identifică proiectul Firebase folosit pentru recenzii.
 const firebaseConfig = {
     apiKey: "AIzaSyAL6fva7-4fF_fEthHkwtzVfKslupE9H0k",
     authDomain: "roselle-8a050.firebaseapp.com",
@@ -18,24 +19,26 @@ if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
 
-const database = firebase.database();
+// Obținem referința la baza de date Realtime Database.
 
 
 // ========================================
 // UTILIZATORUL CURENT
 // ========================================
 
+// Citim utilizatorul salvat local pentru a verifica dacă poate publica și reacționa.
 let currentUser = JSON.parse(
     localStorage.getItem("currentUser") || "null"
 );
 
-let reviewsSwiper = null;
+// Păstrăm instanța caruselului pentru a o putea distruge înainte de recreare.
 
 
 // ========================================
 // VERIFICARE AUTENTIFICARE
 // ========================================
 
+// După încărcarea HTML-ului, verificăm autentificarea și afișăm recenziile.
 document.addEventListener("DOMContentLoaded", function () {
 
     const message = document.getElementById("reviewLoginMessage");
@@ -71,6 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // ADAUGARE RECENZIE
 // ========================================
 
+// Creează o recenzie nouă și o salvează în colecția «reviews» din Firebase.
 function addReview() {
 
     if (!currentUser) {
@@ -89,6 +93,7 @@ function addReview() {
         return;
     }
 
+    // Pregătim datele recenziei: autor, avatar, text, rol, reacții și momentul publicării.
     const review = {
 
         name: currentUser.name,
@@ -128,6 +133,7 @@ function addReview() {
 // AFIȘARE RECENZII
 // ========================================
 
+// Citește recenziile din Firebase, le ordonează și construiește cardurile în pagină.
 function showReviews() {
 
     const div = document.getElementById("reviewsList");
@@ -164,6 +170,7 @@ function showReviews() {
             }
 
             // Transformăm recenziile în array
+            // Transformăm obiectul primit din Firebase într-o listă și punem cele mai noi recenzii primele.
             const reviewsArr = Object.keys(reviews)
 
                 .map(key => ({
@@ -189,6 +196,7 @@ function showReviews() {
 
 
                 // Dreptul de ștergere
+                // Stabilim dacă utilizatorul curent este autorul recenziei sau administrator.
                 const canDelete = currentUser && (
 
                     currentUser.name === r.name ||
@@ -202,6 +210,7 @@ function showReviews() {
 
 
                 // CARD
+                // Construim cardul recenziei și elementele sale folosind DOM.
                 const card = document.createElement("div");
 
                 card.className = "review-card swiper-slide";
@@ -341,6 +350,7 @@ function showReviews() {
 // DISTRUGERE VECHIUL CARUSEL
 // ========================================
 
+// Oprește și elimină instanța Swiper veche înainte de a reconstrui caruselul.
 function destroyReviewsSwiper() {
 
     if (reviewsSwiper) {
@@ -357,6 +367,7 @@ function destroyReviewsSwiper() {
 // INIȚIALIZARE CARUSEL
 // ========================================
 
+// Configurează caruselul recenziilor în funcție de numărul de carduri și lățimea ecranului.
 function initializeReviewsSwiper(numberOfReviews) {
 
     const slider = document.querySelector(".reviews-slider");
@@ -454,6 +465,7 @@ function initializeReviewsSwiper(numberOfReviews) {
 // LIKE ȘI DISLIKE
 // ========================================
 
+// Adaugă sau retrage reacția utilizatorului; o recenzie nu poate avea simultan like și dislike de la aceeași persoană.
 function toggleLike(key, type) {
 
     if (!currentUser) {
@@ -553,6 +565,7 @@ function toggleLike(key, type) {
 // ȘTERGERE RECENZIE
 // ========================================
 
+// Șterge recenzia numai după confirmare și după verificarea drepturilor utilizatorului.
 function deleteReview(key) {
 
     if (!currentUser) return;
