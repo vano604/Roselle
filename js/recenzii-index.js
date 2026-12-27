@@ -96,7 +96,6 @@ function addReview() {
 
     // Pregătim datele recenziei: autor, avatar, text, rol, reacții și momentul publicării.
     const review = {
-    const review = {
 
         name: currentUser.name,
 
