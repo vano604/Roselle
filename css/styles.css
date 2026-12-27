@@ -2426,3 +2426,8 @@ section.mapa iframe {
         font-size: 13px;
     }
 }
+
+/* Fundal inchis pentru sectiunea contului */
+.account-section {
+    background: #1E2D41;
+}
