@@ -20,6 +20,7 @@ if (!firebase.apps.length) {
 }
 
 // Obținem referința la baza de date Realtime Database.
+const database = firebase.database();
 
 
 // ========================================
@@ -94,6 +95,7 @@ function addReview() {
     }
 
     // Pregătim datele recenziei: autor, avatar, text, rol, reacții și momentul publicării.
+    const review = {
     const review = {
 
         name: currentUser.name,
