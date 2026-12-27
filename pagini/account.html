@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contul meu | Roselle</title>
+    <title>Contul Tău</title>
 
     <link rel="icon" href="../imagini/logo imag.png">
 
@@ -52,67 +52,50 @@
         </nav>
     </header>
 
-    <main class="account-page">
-        <section class="account-hero">
-            <div class="account-hero-content">
-                <span class="account-eyebrow"><i class="fa-solid fa-sparkles"></i> BINE AI VENIT LA ROSELLE</span>
-                <h1>Colțul tău personal</h1>
-                <p>Toate informațiile contului și mesajele tale, într-un singur loc.</p>
-                <a href="produse.html#menu" class="account-shop-link">Descoperă produsele <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="account-hero-art" aria-hidden="true">
-                <div class="account-art-circle"><i class="fa-solid fa-heart"></i></div>
-                <span class="account-art-spark spark-one">✦</span>
-                <span class="account-art-spark spark-two">✧</span>
+    <main>
+        <!--desper pagina de intrare-->
+        <section id="principal" class="frumusete-section">
+            <div class="section-content">
+                <div class="frumusete-details">
+                    <h3 class="subtitle">Contul Tău</h3>
+                    <p class="description">Pagina Contul Tău este spațiul personal în care îți poți gestiona informațiile, 
+                        comenzile și datele de contact. Aici poți vizualiza și actualiza detaliile contului tău, pentru o 
+                        experiență de cumpărături cât mai simplă și plăcută.</p>
+                    <div class="buttons">
+                        <a href="produse.html#menu" class="button order-now">Vezi produsele noastre</a>
+                        <a href="contacte.html#contact" class="button contact-us">Contactează-ne</a>
+                    </div>
+                </div>
+                <div class="frumusete-image-wraper">
+                    <img style="border-radius: 50%; width: 800px;" src="../imagini/logo imag.png" alt="miere" class="frumusete-image">
+                </div>
             </div>
         </section>
 
-        <section class="account-dashboard">
-            <div class="account-section-heading">
-                <span>SPAȚIUL MEU</span>
-                <h2>Contul meu</h2>
-                <p>Gestionează-ți profilul și verifică mesajele primite.</p>
+        <!--acount-->
+        <h2 class="section-title">Contul Tău</h2>
+        <section class="section contact-section recenzion">
+        <div class="profile">
+            <img id="userAvatar" src="">
+            <div class="profile-info">
+                <h3 id="userName"></h3>
+                <p>Rang: <span id="userRole"></span></p>
+                <button class="btn-logout" onclick="logoutUser()">Log out</button>
             </div>
-
-            <div class="account-grid">
-                <article class="account-profile-card">
-                    <div class="account-card-top"><i class="fa-regular fa-user"></i><span>PROFILUL TĂU</span></div>
-                    <div class="account-avatar-frame">
-                        <img id="userAvatar" src="" alt="Fotografia profilului">
-                        <span class="account-online-dot" title="Conectat"></span>
-                    </div>
-                    <h3 id="userName"></h3>
-                    <p class="account-role-label">Membru Roselle</p>
-                    <div class="account-role-pill"><i class="fa-solid fa-star"></i> <span id="userRole"></span></div>
-                    <button class="account-logout" onclick="logoutUser()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Deconectare</button>
-                </article>
-
-                <div class="account-main-column">
-                    <section class="account-info-card" id="adminSection" style="display:none;">
-                        <div class="account-card-heading">
-                            <div class="account-heading-icon"><i class="fa-solid fa-paper-plane"></i></div>
-                            <div><span>PENTRU ADMINISTRATOR</span><h3>Trimite o scrisoare</h3></div>
-                        </div>
-                        <p class="account-card-description">Trimite un mesaj personal unui utilizator Roselle.</p>
-                        <div class="account-admin-form">
-                            <label for="mailTo">Destinatar</label>
-                            <input class="inp-adm" type="text" id="mailTo" placeholder="Numele utilizatorului">
-                            <label for="mailInput">Mesajul tău</label>
-                            <textarea class="admtexta" id="mailInput" rows="4" placeholder="Scrie mesajul aici..."></textarea>
-                            <button class="account-send-button" onclick="sendFirebaseMail()">Trimite scrisoarea <i class="fa-solid fa-arrow-right"></i></button>
-                        </div>
-                    </section>
-
-                    <section class="account-info-card account-messages-card">
-                        <div class="account-card-heading">
-                            <div class="account-heading-icon"><i class="fa-regular fa-envelope"></i></div>
-                            <div><span>MESAJele TALE</span><h3>Scrisori și notificări</h3></div>
-                        </div>
-                        <p class="account-card-description">Aici găsești scrisorile primite de la echipa Roselle.</p>
-                        <div id="mailList" class="account-mail-list">Se încarcă mesajele...</div>
-                    </section>
-                </div>
-            </div>
+        </div>
+        <hr>
+        <section class="sectionadm1" id="adminSection" style="display:none;">
+            <h3>Trimite scrisori utilizatorilor</h3>
+            <input class="inp-adm" type="text" id="mailTo" placeholder="Cui (numele utilizatorului)">
+            <textarea class="admtexta" id="mailInput" rows="4" placeholder="Textul"></textarea>
+            <button class="btn-scrisori" onclick="sendFirebaseMail()">Trimite</button>
+        </section>
+    
+        <section class="sectionadm1">
+            <h3>Scrisori</h3>
+            <div id="mailList">Încărcarea scrisorilor...</div>
+        </section>
+        
         </section>
     </main>
 
@@ -246,6 +229,13 @@ window.onload = function(){
 };
 </script>
 
+<script>
+
+// Aratam linku numa lu admin
+if(currentUser.role === "admin"){
+    document.getElementById("adminPanelLink").style.display = "block";
+}
+</script>
 
     <!---->
     <script src="../js/main.js"></script>
