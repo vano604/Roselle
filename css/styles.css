@@ -569,10 +569,21 @@ header .navbar {
 
 }
 
-.menu-section .menu-list .menu-item .info:hover .adauga  {
+/* Afișează controlul coșului când utilizatorul trece peste card. */
+.menu-section .menu-list .menu-item .adauga {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.menu-section .menu-list .menu-item:hover .adauga,
+.menu-section .menu-list .menu-item:focus-within .adauga {
     opacity: 1;
-    border-bottom: 4px solid #f3961c;
-    color: #6aa6ff;
+    pointer-events: auto;
 }
 
 
