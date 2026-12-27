@@ -595,6 +595,53 @@ header .navbar {
     color: rgba(134, 178, 211, 0.7);
 }
 
+
+/* Selector de cantitate pentru produsele din magazin */
+.menu-section .menu-list .menu-item .product-quantity {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 5px 9px;
+    border-radius: 10px;
+    background: #750f23;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.menu-section .menu-list .menu-item .quantity-btn {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: #750f23;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.menu-section .menu-list .menu-item .quantity-btn:hover {
+    background: #f7dce4;
+    transform: scale(1.08);
+}
+
+.menu-section .menu-list .menu-item .quantity-value {
+    min-width: 18px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.menu-section .menu-list .menu-item .product-cart-control {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
 /*frumusete*/
 
 .testimonial-section {
