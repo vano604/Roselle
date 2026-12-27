@@ -28,13 +28,18 @@ const database = firebase.database();
 // ========================================
 
 // Citim utilizatorul salvat local pentru a verifica dacă poate publica și reacționa.
-let currentUser = JSON.parse(
-    localStorage.getItem("currentUser") || "null"
-);
+let currentUser = null;
+try {
+    currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+} catch (eroare) {
+    console.error("Datele utilizatorului nu au putut fi citite:", eroare);
+    currentUser = null;
+}
 
 // Păstrăm instanța caruselului pentru a o putea distruge înainte de recreare.
 
 
+let reviewsSwiper = null;
 // ========================================
 // VERIFICARE AUTENTIFICARE
 // ========================================
