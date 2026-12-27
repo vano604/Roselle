@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "masca faciala": ["Îngrijirea tenului", "Îngrijire"],
         "oglinda cosmetica": ["Accesorii", "Accesorii"],
         "pensule pentru machiaj": ["Accesorii", "Accesorii"],
-        "buretat pentru machiaj": ["Accesorii", "Accesorii"],
+        "buretel pentru machiaj": ["Accesorii", "Accesorii"],
         "geanta cosmetica": ["Accesorii", "Accesorii"],
         "ondulator de gene": ["Accesorii", "Accesorii"]
     };
