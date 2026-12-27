@@ -1,8 +1,11 @@
 /* Filtrarea produselor Roselle */
+// Așteptăm încărcarea catalogului înainte de a identifica produsele și controalele de filtrare.
 document.addEventListener("DOMContentLoaded", () => {
+    // Identificăm lista catalogului; dacă pagina nu conține catalogul, nu continuăm.
     const lista = document.querySelector(".menu-section.produse .menu-list");
     if (!lista) return;
 
+    // Memorăm cardurile produselor pentru a le putea filtra fără să le reconstruim.
     const produse = Array.from(lista.querySelectorAll(":scope > .menu-item"));
 
     // Clasificarea produselor din catalog: categorie și tip.
@@ -34,12 +37,14 @@ document.addEventListener("DOMContentLoaded", () => {
         "ondulator de gene": ["Accesorii", "Accesorii"]
     };
 
+    // Uniformizăm literele și diacriticele pentru cautări și potriviri consecvente.
     const normalizare = text => text
         .toLocaleLowerCase("ro")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .trim();
 
+    // Pentru fiecare card extragem numele și prețul și atașăm categoria și tipul corespunzător.
     produse.forEach(card => {
         const titlu = card.querySelector(".name")?.textContent.trim() || "";
         const pretText = card.querySelector(".pret")?.textContent || "";
@@ -52,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
         card.dataset.tip = date[1];
     });
 
+    // Preluăm panoul și toate câmpurile sale de filtrare.
     const panou = document.getElementById("filtre-produse");
     if (!panou) return;
 
@@ -63,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const resetare = panou.querySelector("#elimina-filtre");
     const rezultat = document.getElementById("rezultate-filtrare");
 
+    // Aplicăm simultan criteriile introduse și ascundem cardurile care nu corespund.
     function aplicaFiltre() {
         const termen = normalizare(cautare.value);
         const minim = pretMinim.value === "" ? null : Number(pretMinim.value);
@@ -88,10 +95,12 @@ document.addEventListener("DOMContentLoaded", () => {
         lista.classList.toggle("filtrare-fara-rezultate", vizibile === 0);
     }
 
+    // Reaplicăm filtrarea ori de câte ori utilizatorul schimbă un câmp.
     [cautare, pretMinim, pretMaxim, categorie, tip].forEach(control => {
         control.addEventListener(control.tagName === "INPUT" ? "input" : "change", aplicaFiltre);
     });
 
+    // Butonul de resetare golește toate câmpurile și readuce toate produsele în catalog.
     resetare.addEventListener("click", () => {
         cautare.value = "";
         pretMinim.value = "";
