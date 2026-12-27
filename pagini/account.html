@@ -75,27 +75,30 @@
         <!--acount-->
         <h2 class="section-title">Contul Tău</h2>
         <section class="section contact-section recenzion account-section">
-        <div class="profile">
-            <img id="userAvatar" src="">
-            <div class="profile-info">
-                <h3 id="userName"></h3>
-                <p>Rang: <span id="userRole"></span></p>
-                <button class="btn-logout" onclick="logoutUser()">Log out</button>
+        <div class="account-layout">
+            <div class="profile">
+                <img id="userAvatar" src="">
+                <div class="profile-info">
+                    <h3 id="userName"></h3>
+                    <p>Rang: <span id="userRole"></span></p>
+                    <button class="btn-logout" onclick="logoutUser()">Log out</button>
+                </div>
+            </div>
+
+            <div class="account-letters">
+                <section class="sectionadm1" id="adminSection" style="display:none;">
+                    <h3>Trimite scrisori utilizatorilor</h3>
+                    <input class="inp-adm" type="text" id="mailTo" placeholder="Cui (numele utilizatorului)">
+                    <textarea class="admtexta" id="mailInput" rows="4" placeholder="Textul"></textarea>
+                    <button class="btn-scrisori" onclick="sendFirebaseMail()">Trimite</button>
+                </section>
+
+                <section class="sectionadm1">
+                    <h3>Scrisori</h3>
+                    <div id="mailList">Încărcarea scrisorilor...</div>
+                </section>
             </div>
         </div>
-        <hr>
-        <section class="sectionadm1" id="adminSection" style="display:none;">
-            <h3>Trimite scrisori utilizatorilor</h3>
-            <input class="inp-adm" type="text" id="mailTo" placeholder="Cui (numele utilizatorului)">
-            <textarea class="admtexta" id="mailInput" rows="4" placeholder="Textul"></textarea>
-            <button class="btn-scrisori" onclick="sendFirebaseMail()">Trimite</button>
-        </section>
-    
-        <section class="sectionadm1">
-            <h3>Scrisori</h3>
-            <div id="mailList">Încărcarea scrisorilor...</div>
-        </section>
-        
         </section>
     </main>
 
