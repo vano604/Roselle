@@ -71,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Aplicăm simultan criteriile introduse și ascundem cardurile care nu corespund.
     function aplicaFiltre() {
+    function aplicaFiltre() {
         const termen = normalizare(cautare.value);
         const minim = pretMinim.value === "" ? null : Number(pretMinim.value);
         const maxim = pretMaxim.value === "" ? null : Number(pretMaxim.value);
