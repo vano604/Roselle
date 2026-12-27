@@ -23,6 +23,7 @@ function adaugaProdus(nume, pret, img) {
 }
 
 // Mărește sau micșorează cantitatea selectată pe card, fără să salveze încă în coș.
+function schimbaCantitateTemporara(nume, diferenta) {
     const urmatoare = (cantitatiTemporare[nume] || 1) + diferenta;
     if (urmatoare < 1) {
         delete cantitatiTemporare[nume];
@@ -119,6 +120,7 @@ function adaugaProdus(nume, pret, img) {
 
 // afișează produsele din coș
 // Construiește lista produselor din coș și calculează suma preț × cantitate.
+function afiseazaCos() {
     const lista = document.getElementById("cart-list");
     const totalEl = document.getElementById("cart-total");
 
@@ -155,6 +157,7 @@ function adaugaProdus(nume, pret, img) {
 // sterge produsele din cos
 
 // Scade o bucată din produsul selectat sau elimină produsul dacă a rămas o singură bucată.
+function stergeProdus(index) {
     if(!cos[index]) return;
 
     if(cos[index].cantitate > 1){
@@ -170,10 +173,12 @@ function adaugaProdus(nume, pret, img) {
 
 // deschide / închide fereastra
 // Deschide fereastra cu detaliile coșului.
+function deschideCos() {
     document.getElementById("cart-modal").style.display = "block";
  }
 
 // Închide fereastra coșului.
+function inchideCos() {
     document.getElementById("cart-modal").style.display = "none";
 }
 
@@ -195,12 +200,14 @@ function actualizeazaContor() {
 
 
 // Mărește cantitatea unui produs deja adăugat în coș.
+function maresteCantitate(index){
     cos[index].cantitate++;
     salveazaCos();
     afiseazaCos();
 }
 
 // Micșorează cantitatea unui produs sau îl elimină dacă ajunge la zero.
+function scadeCantitate(index){
     if(cos[index].cantitate > 1){
         cos[index].cantitate--;
     } else {
@@ -221,6 +228,7 @@ function actualizeazaContor() {
 
 
 // Deschide formularul de comandă numai dacă există cel puțin un produs în coș.
+function deschideComanda(){
     if(cos.length === 0){
         alert("Coșul este gol!");
         return;
@@ -229,10 +237,12 @@ function actualizeazaContor() {
 }
 
 // Închide fereastra formularului de comandă.
+function inchideComanda(){
     document.getElementById("order-modal").style.display = "none";
 }
 
 // Oprește trimiterea HTML implicită, afișează confirmarea și golește coșul local.
+function trimiteComanda(e){
     e.preventDefault();
 
     alert("Comanda a fost trimisă!");
