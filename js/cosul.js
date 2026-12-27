@@ -315,11 +315,12 @@ function scadeCantitate(index){
 }
 
 
-window.onload = function() {
-    if(document.getElementById("cart-list")){
+window.addEventListener("DOMContentLoaded", function() {
+    actualizeazaControaleProduse();
+    if (document.getElementById("cart-list")) {
         afiseazaCos();
     }
-}
+});
 
 
 function deschideComanda(){
