@@ -72,9 +72,15 @@ function actualizeazaControaleProduse() {
                 ${cantitate > 1 ? '<button type="button" class="quantity-btn" data-action="minus">−</button>' : ''}
                 <span class="quantity-value">${cantitate}</span>
                 <button type="button" class="quantity-btn" data-action="plus">+</button>
-                <button type="button" class="cumpar confirm-cart-btn" data-action="confirm">Confirmă</button>
             `;
             zona.appendChild(control);
+
+            const confirmButton = document.createElement("button");
+            confirmButton.type = "button";
+            confirmButton.className = "cumpar confirm-cart-btn";
+            confirmButton.dataset.action = "confirm";
+            confirmButton.textContent = "Confirmă";
+            zona.appendChild(confirmButton);
         } else {
             const buton = document.createElement("button");
             buton.type = "button";
