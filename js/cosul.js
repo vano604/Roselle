@@ -34,6 +34,7 @@ function confirmaProdus(nume, pret, img) {
 
     const produs = cos.find(p => p.nume === nume);
     if (produs) {
+        produs.pret = Number(pret) || Number(produs.pret) || 0;
         produs.cantitate = (Number(produs.cantitate) || 0) + cantitate;
     } else {
         cos.push({ nume, pret, img, cantitate });
@@ -49,7 +50,7 @@ function actualizeazaControaleProduse() {
         const nume = card.querySelector(".name")?.textContent.trim();
         const imagine = card.querySelector(".menu-image")?.getAttribute("src");
         const pretText = card.querySelector(".pret")?.textContent || "";
-        const potrivirePret = pretText.match(/\\d+(?:[.,]\\d+)?/);
+        const potrivirePret = pretText.match(/\d+(?:[.,]\d+)?/);
         const pret = potrivirePret ? Number(potrivirePret[0].replace(",", ".")) : 0;
         if (!nume || !imagine) return;
 
@@ -122,7 +123,7 @@ function afiseazaCos() {
 
     cos.forEach((prod, index) => {
 
-        total += prod.pret * prod.cantitate;
+        total += (Number(prod.pret) || 0) * (Number(prod.cantitate) || 0);
 
         const li = document.createElement("li");
 
@@ -143,7 +144,8 @@ function afiseazaCos() {
         lista.appendChild(li);
     });
 
-    totalEl.innerHTML = `<strong>Total: ${total} lei</strong>`;
+    const totalAfisat = Number(total.toFixed(2));
+    totalEl.innerHTML = `<strong>Total: ${totalAfisat} MDL</strong>`;
 }
 
 // sterge produsele din cos
