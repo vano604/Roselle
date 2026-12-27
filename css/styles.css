@@ -2591,3 +2591,107 @@ section.mapa iframe {
         height: 520px;
     }
 }
+
+
+/* Panou de filtrare pentru catalogul Roselle */
+.product-filters {
+    width: min(100% - 40px, 1320px);
+    margin: 0 auto 48px;
+    padding: 26px 28px 18px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background: #fff8f8;
+    border: 1px solid #f3dfe3;
+    box-shadow: 0 8px 24px rgba(30, 45, 65, 0.08);
+}
+
+.product-filters h2 {
+    margin: 0 0 18px;
+    color: #d98291;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: 700;
+}
+
+.product-filters-controls {
+    display: grid;
+    grid-template-columns: 1.15fr 1.1fr 1.1fr 1.1fr 1.1fr auto;
+    gap: 14px;
+    align-items: center;
+}
+
+.product-filters-controls input,
+.product-filters-controls select {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 1px solid #eadde0;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #3b3440;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-filters-controls input:focus,
+.product-filters-controls select:focus {
+    border-color: #df8999;
+    box-shadow: 0 0 0 3px rgba(223, 137, 153, 0.15);
+}
+
+.product-filters-controls button {
+    height: 46px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #e88d9b, #f2a0b1);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.product-filters-controls button:hover {
+    filter: brightness(0.96);
+    transform: translateY(-2px);
+}
+
+#rezultate-filtrare {
+    margin: 13px 2px 0;
+    color: #7b7180;
+    font-size: 13px;
+}
+
+.menu-section.produse .menu-list > .menu-item[hidden] {
+    display: none !important;
+}
+
+@media screen and (max-width: 1100px) {
+    .product-filters-controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .product-filters {
+        width: calc(100% - 24px);
+        margin-bottom: 32px;
+        padding: 20px 16px 14px;
+    }
+
+    .product-filters-controls {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .product-filters-controls button {
+        width: 100%;
+    }
+}
