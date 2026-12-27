@@ -569,22 +569,32 @@ header .navbar {
 
 }
 
-/* Afișează controlul coșului când utilizatorul trece peste card. */
-.menu-section .menu-list .menu-item .adauga {
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    min-height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
+.menu-section .menu-list .menu-item .info:hover .adauga  {
+    opacity: 1;
+    border-bottom: 4px solid #f3961c;
+    color: #6aa6ff;
 }
 
-.menu-section .menu-list .menu-item:hover .adauga,
-.menu-section .menu-list .menu-item:focus-within .adauga {
-    opacity: 1;
-    pointer-events: auto;
+
+.menu-section .menu-list .menu-item .about-image {
+    max-width: 83%;
+    aspect-ratio: 1;
+    margin-bottom: 15px;
+    object-fit: contain;
 }
+
+.menu-section .menu-list .menu-item .name {
+    margin: 12px 0;
+    font-size: var(--font-size-1);
+    font-weight: var(--font-weight-semibold);
+    color: rgba(159, 239, 255, 0.7);
+}
+
+.menu-section .menu-list .menu-item .text {
+    font-size: var(--font-size-m);
+    color: rgba(134, 178, 211, 0.7);
+}
+
 
 
 .menu-section .menu-list .menu-item .about-image {
