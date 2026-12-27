@@ -72,7 +72,7 @@ img {
 }
 
 .section-title {
-    color: #3b5a78;
+    color: #ffffff;
 }
 
 .section-title::after {
@@ -512,7 +512,7 @@ header .navbar {
     text-align: center;
     flex-direction: column;
     justify-content: space-between;
-    width: calc(100% / 3 - 110px);
+    width: calc(100% / 3 - 120px);
     transition: box-shadow 0.3s ease;
 }
 
@@ -521,7 +521,7 @@ header .navbar {
 }
 
 .menu-section .menu-list .menu-item .menu-image {
-    width: 150px;
+    width: 170px;
 }
 
 .menu-section .menu-list .menu-item .info .cumpar {
@@ -587,12 +587,12 @@ header .navbar {
     margin: 12px 0;
     font-size: var(--font-size-1);
     font-weight: var(--font-weight-semibold);
-    color: #416D93;
+    color: rgba(159, 239, 255, 0.7);
 }
 
 .menu-section .menu-list .menu-item .text {
     font-size: var(--font-size-m);
-    color: #3b5a78;
+    color: rgba(134, 178, 211, 0.7);
 }
 
 /*albine*/
@@ -1387,7 +1387,7 @@ section.mapa iframe {
 
 .calatoria-albinelor h3 {
     font-size: 2em;
-    color: rgba(13, 9, 76, 0.6);
+    color: rgba(159, 239, 255, 0.8);
     margin-bottom: 15px;
     font-family: 'Georgia', serif;
 }
