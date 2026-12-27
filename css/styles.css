@@ -619,13 +619,12 @@ header .navbar {
 
 /* Selector de cantitate pentru produsele din magazin */
 .menu-section .menu-list .menu-item .product-quantity {
-    display: inline-flex;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
     gap: 10px;
     padding: 0;
-    border-radius: 0;
     background: transparent;
     color: inherit;
     box-shadow: none;
@@ -652,7 +651,7 @@ header .navbar {
 
 .menu-section .menu-list .menu-item .quantity-value {
     min-width: 18px;
-    color: #fff;
+    color: var(--text-color);
     font-size: 16px;
     font-weight: 700;
     text-align: center;
@@ -664,7 +663,7 @@ header .navbar {
     font: inherit;
 }
 
-/* Butonul Confirmă are același stil ca butonul Adaugă în coș */
+/* Butonul Confirmă are stilul celorlalte butoane */
 .menu-section .menu-list .menu-item .confirm-cart-btn {
     margin: 0;
     border: 0;
