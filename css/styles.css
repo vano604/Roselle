@@ -622,12 +622,13 @@ header .navbar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    padding: 5px 9px;
-    border-radius: 10px;
-    background: #750f23;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
 }
 
 .menu-section .menu-list .menu-item .quantity-btn {
@@ -661,6 +662,24 @@ header .navbar {
     border: 0;
     cursor: pointer;
     font: inherit;
+}
+
+/* Butonul Confirmă are același stil ca butonul Adaugă în coș */
+.menu-section .menu-list .menu-item .confirm-cart-btn {
+    margin: 0;
+    border: 0;
+    background-color: #3b5a78;
+    color: #6aa6ff;
+    padding: 7px 15px;
+    border-radius: var(--border-radius-s);
+    cursor: pointer;
+    font: inherit;
+    transition: all ease 0.2s;
+}
+
+.menu-section .menu-list .menu-item .confirm-cart-btn:hover {
+    background-color: #6aa6ff;
+    color: #3b5a78;
 }
 
 /*frumusete*/
