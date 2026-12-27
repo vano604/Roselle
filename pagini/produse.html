@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../css/styles.css">
     <script src="../js/formular.js" defer></script>
     <script src="../js/galerie.js" defer></script>
+    <script src="../js/produse-functii.js" defer></script>
 </head>
 
 
@@ -103,7 +104,34 @@
 
 
 
-            <h2 class="section-title">Produsele noastre</h2>
+            
+<h2 class="section-title">Produsele noastre</h2>
+
+            <div class="product-filters" id="filtre-produse">
+                <h2>Filtrare produse</h2>
+                <div class="product-filters-controls">
+                    <input type="search" id="cautare-produs" placeholder="Caută după nume..." aria-label="Caută produs după nume">
+                    <input type="number" id="pret-minim" min="0" step="1" placeholder="Preț minim..." aria-label="Preț minim">
+                    <input type="number" id="pret-maxim" min="0" step="1" placeholder="Preț maxim..." aria-label="Preț maxim">
+                    <select id="categorie-produs" aria-label="Filtrează după categorie">
+                        <option value="">Toate categoriile</option>
+                        <option value="Machiaj">Machiaj</option>
+                        <option value="Îngrijirea tenului">Îngrijirea tenului</option>
+                        <option value="Accesorii">Accesorii</option>
+                    </select>
+                    <select id="tip-produs" aria-label="Filtrează după tip">
+                        <option value="">Toate tipurile</option>
+                        <option value="Față">Față</option>
+                        <option value="Ochi">Ochi</option>
+                        <option value="Buze">Buze</option>
+                        <option value="Îngrijire">Îngrijire</option>
+                        <option value="Accesorii">Accesorii</option>
+                    </select>
+                    <button type="button" id="elimina-filtre">Elimină filtre</button>
+                </div>
+                <p id="rezultate-filtrare" aria-live="polite"></p>
+            </div>
+
 
             <div class="section-content">
                 <ul class="menu-list">
