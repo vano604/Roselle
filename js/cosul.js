@@ -355,6 +355,13 @@ function stergeProdus(index) {
 
     salveazaCos();
     afiseazaCos();
+
+    // Dacă ultimul produs a fost eliminat din pagina coșului, revenim la catalog.
+    if (cos.length === 0 && window.location.pathname.includes("/pagini/cos.html")) {
+        setTimeout(() => {
+            window.location.href = "produse.html#menu";
+        }, 350);
+    }
 }
 
 // Deschide fereastra coșului, dacă există pe pagina curentă.
