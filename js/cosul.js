@@ -23,8 +23,96 @@ function actualizeazaContor() {
         return suma + (Number(produs.cantitate) || 0);
     }, 0);
 
-    const indicator = document.getElementById("cart-count");
-    if (indicator) indicator.textContent = total;
+    document.querySelectorAll(".cosulet").forEach(link => {
+        let indicator = link.querySelector(".cart-count-badge");
+        if (!indicator) {
+            indicator = document.createElement("span");
+            indicator.className = "cart-count-badge";
+            link.appendChild(indicator);
+        }
+        indicator.textContent = total;
+        indicator.setAttribute("aria-label", total + " produse în coș");
+    });
+
+    const indicatorVechi = document.getElementById("cart-count");
+    if (indicatorVechi) indicatorVechi.textContent = total;
+
+    actualizeazaPrevizualizareCos();
+}
+
+// Creează lista scurtă care apare când cursorul ajunge pe coșul din meniu.
+function actualizeazaPrevizualizareCos() {
+    document.querySelectorAll(".cosulet").forEach(link => {
+        let previzualizare = link.querySelector(".cart-hover-preview");
+        if (!previzualizare) {
+            link.innerHTML = '<i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>';
+            const badge = document.createElement("span");
+            badge.className = "cart-count-badge";
+            link.appendChild(badge);
+            previzualizare = document.createElement("div");
+            previzualizare.className = "cart-hover-preview";
+            previzualizare.setAttribute("aria-label", "Produsele din coș");
+            link.appendChild(previzualizare);
+        }
+
+        previzualizare.innerHTML = "";
+        const titlu = document.createElement("p");
+        titlu.className = "cart-preview-title";
+        titlu.textContent = "Produse în coș";
+        previzualizare.appendChild(titlu);
+
+        if (cos.length === 0) {
+            const gol = document.createElement("p");
+            gol.className = "cart-preview-empty";
+            gol.textContent = "Coșul este momentan gol.";
+            previzualizare.appendChild(gol);
+            return;
+        }
+
+        let total = 0;
+        cos.forEach(produs => {
+            const rand = document.createElement("div");
+            rand.className = "cart-preview-item";
+
+            const imagine = document.createElement("img");
+            let sursa = produs.img || "";
+            if (sursa.startsWith("../imagini/") && !window.location.pathname.includes("/pagini/")) {
+                sursa = sursa.replace("../", "");
+            }
+            imagine.src = sursa;
+            imagine.alt = produs.nume || "Produs";
+
+            const detalii = document.createElement("div");
+            const nume = document.createElement("strong");
+            nume.textContent = produs.nume || "Produs";
+            const cantitate = document.createElement("small");
+            cantitate.textContent = "Cantitate: " + (Number(produs.cantitate) || 0);
+            detalii.append(nume, cantitate);
+
+            const pret = document.createElement("span");
+            const valoare = (Number(produs.pret) || 0) * (Number(produs.cantitate) || 0);
+            total += valoare;
+            pret.textContent = valoare.toFixed(2) + " MDL";
+
+            rand.append(imagine, detalii, pret);
+            previzualizare.appendChild(rand);
+        });
+
+        const suma = document.createElement("p");
+        suma.className = "cart-preview-total";
+        suma.textContent = "Total: " + total.toFixed(2) + " MDL";
+        previzualizare.appendChild(suma);
+
+        const deschidere = document.createElement("button");
+        deschidere.type = "button";
+        deschidere.textContent = "Vezi coșul";
+        deschidere.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            window.location.href = link.href;
+        });
+        previzualizare.appendChild(deschidere);
+    });
 }
 
 // Începe selectarea cantității pentru un produs.
@@ -112,6 +200,7 @@ function actualizeazaControaleProduse() {
         });
 
         zona.innerHTML = "";
+        card.classList.toggle("is-selecting", cantitatiTemporare[nume] != null);
         zona.dataset.productName = nume;
         zona.dataset.productPrice = String(pret);
         zona.dataset.productImage = imagine;
@@ -157,7 +246,8 @@ function actualizeazaControaleProduse() {
             butonAdaugare.type = "button";
             butonAdaugare.className = "cumpar product-cart-control";
             butonAdaugare.dataset.action = "start";
-            butonAdaugare.textContent = "Adaugă în coș";
+            butonAdaugare.innerHTML = '<i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>';
+            butonAdaugare.setAttribute("aria-label", "Adaugă " + nume + " în coș");
             zona.appendChild(butonAdaugare);
         }
     });
@@ -335,6 +425,9 @@ function trimiteComanda(event) {
     afiseazaCos();
     actualizeazaContor();
     inchideComanda();
+    setTimeout(() => {
+        window.location.href = "produse.html#menu";
+    }, 350);
 }
 
 // Inițializează elementele paginii după încărcarea documentului.
