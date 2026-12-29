@@ -2813,11 +2813,11 @@ section.mapa iframe {
     max-height: 360px;
     overflow-y: auto;
     padding: 14px;
-    border: 1px solid rgba(91,16,20,.14);
+    border: 1px solid var(--secondary-color);
     border-radius: 14px;
-    background: #fff;
-    color: #252525;
-    box-shadow: 0 12px 32px rgba(0,0,0,.2);
+    background: #fff7f8;
+    color: var(--dark-burgundy-color);
+    box-shadow: 0 12px 32px rgba(91,16,20,.22);
     opacity: 0;
     visibility: hidden;
     transform: translateY(8px);
@@ -2835,7 +2835,7 @@ section.mapa iframe {
     margin: 0 0 10px;
     font-size: 14px;
     font-weight: 700;
-    color: #5b1014;
+    color: var(--dark-burgundy-color);
 }
 .cart-preview-item {
     display: grid;
@@ -2843,159 +2843,54 @@ section.mapa iframe {
     gap: 9px;
     align-items: center;
     padding: 8px 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid rgba(192,137,143,.35);
     font-size: 12px;
 }
 .cart-preview-item img {
     width: 48px;
     height: 48px;
     object-fit: cover;
+    border: 1px solid rgba(192,137,143,.35);
     border-radius: 8px;
 }
 .cart-preview-item strong {
     display: block;
-    color: #252525;
+    color: var(--dark-burgundy-color);
     line-height: 1.35;
 }
 .cart-preview-item small {
-    color: #777;
+    color: #80545a;
 }
 .cart-preview-empty {
     margin: 0;
-    color: #666;
+    color: #80545a;
     font-size: 13px;
 }
 .cart-preview-total {
     margin: 10px 0 0;
     text-align: right;
-    color: #5b1014;
+    color: var(--dark-burgundy-color);
     font-weight: 700;
     font-size: 13px;
 }
-.navbar .cosulet .cart-hover-preview a {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    background: #5b1014;
-    color: #fff;
-    font-size: 12px;
-}
-.navbar .cosulet .cart-hover-preview a:hover {
-    background: #750f23;
-}
-
-/* Cardurile produselor primesc o nuanță discret mai deschisă la selectare */
-.menu-section.produse .menu-list > .menu-item {
-    border-radius: 16px;
-    transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
-}
-.menu-section.produse .menu-list > .menu-item:hover,
-.menu-section.produse .menu-list > .menu-item.is-selecting {
-    background: #2a3e56;
-    box-shadow: 0 8px 24px rgba(0,0,0,.22);
-}
-.menu-section.produse .menu-list > .menu-item.is-selecting {
-    outline: 1px solid rgba(212,175,55,.45);
-}
-.menu-section.produse .menu-list > .menu-item .adauga .cumpar {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-width: 44px;
-    min-height: 40px;
-    padding: 8px 13px;
-}
-.menu-section.produse .menu-list > .menu-item .adauga .product-cart-control {
-    width: 44px;
-    min-width: 44px;
-    padding: 8px;
-    font-size: 18px;
-}
-.menu-section.produse .menu-list > .menu-item .adauga .product-cart-control i {
-    pointer-events: none;
-}
-
-/* Câmpul final din formularul de contact trebuie să fie lizibil și comod */
-.contact-section .contact-form textarea.form-input {
-    min-height: 130px;
-    height: 130px;
-    padding: 12px;
-    resize: vertical;
-    line-height: 1.5;
-}
-
-/* Coșul și meniul rămân utilizabile pe ecrane înguste */
-@media screen and (max-width: 1100px) {
-    .navbar .cosulet {
-        margin: 8px 0;
-        align-self: flex-start;
-    }
-    .cart-hover-preview {
-        right: auto;
-        left: 0;
-    }
-}
-@media screen and (max-width: 910px) {
-    .frumusete-section .section-content {
-        min-height: auto;
-        height: auto;
-        padding-top: 115px;
-        padding-bottom: 45px;
-        gap: 22px;
-        flex-direction: column-reverse;
-        justify-content: center;
-    }
-    .frumusete-section .frumusete-details {
-        width: 100%;
-        max-width: 680px;
-    }
-    .frumusete-section .frumusete-image-wraper {
-        flex: 0 0 auto;
-        width: min(64vw, 290px);
-        max-width: 290px;
-    }
-    .frumusete-section .frumusete-details .description {
-        margin: 14px 0 20px;
-    }
-    .navbar .nav-menu .cosulet {
-        display: inline-flex;
-        color: #252525;
-        margin: 10px 0;
-    }
-}
-@media screen and (max-width: 600px) {
-    .frumusete-section .section-content {
-        padding-top: 105px;
-        padding-bottom: 32px;
-        gap: 16px;
-    }
-    .frumusete-section .frumusete-image-wraper {
-        width: min(58vw, 230px);
-    }
-    .frumusete-section .frumusete-details .buttons {
-        gap: 10px;
-    }
-    .cart-hover-preview {
-        width: min(300px, calc(100vw - 36px));
-    }
-}
-
-
+.navbar .cosulet .cart-hover-preview a,
 .navbar .cosulet .cart-preview-open {
     display: inline-block;
     margin-top: 10px;
     padding: 8px 12px;
-    border: 0;
+    border: 1px solid var(--dark-burgundy-color);
     border-radius: 8px;
-    background: #5b1014;
-    color: #fff;
-    font: 600 12px "Poppins", sans-serif;
+    background: var(--dark-burgundy-color);
+    color: var(--white-color);
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
 }
+.navbar .cosulet .cart-hover-preview a:hover,
 .navbar .cosulet .cart-preview-open:hover {
-    background: #750f23;
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--dark-burgundy-color);
 }
 
 
