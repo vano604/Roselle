@@ -3038,3 +3038,11 @@ section.mapa iframe {
         font-size: 14px;
     }
 }
+
+
+@media screen and (max-width: 910px) {
+    .frumusete-section {
+        height: auto;
+        min-height: 0;
+    }
+}
