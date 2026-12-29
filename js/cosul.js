@@ -48,6 +48,7 @@ function actualizeazaPrevizualizareCos() {
             link.innerHTML = '<i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>';
             const badge = document.createElement("span");
             badge.className = "cart-count-badge";
+            badge.textContent = cos.reduce((suma, produs) => suma + (Number(produs.cantitate) || 0), 0);
             link.appendChild(badge);
             previzualizare = document.createElement("div");
             previzualizare.className = "cart-hover-preview";
@@ -105,6 +106,7 @@ function actualizeazaPrevizualizareCos() {
 
         const deschidere = document.createElement("button");
         deschidere.type = "button";
+        deschidere.className = "cart-preview-open";
         deschidere.textContent = "Vezi coșul";
         deschidere.addEventListener("click", event => {
             event.preventDefault();
