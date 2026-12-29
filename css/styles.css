@@ -594,7 +594,7 @@ header .navbar {
     font-size: var(--font-size-m);
     color: rgba(134, 178, 211, 0.7);
 }
-
+
 
 
 .menu-section .menu-list .menu-item .about-image {
@@ -2169,30 +2169,64 @@ section.mapa iframe {
     }
 
     .navbar .nav-menu {
-        display: block;
+        display: flex;
         position: fixed;
-        left: -300px;
+        left: 0;
         top: 0;
-        width: 300px;
-        height: 100%; 
-        /* display: flex; */
+        width: min(320px, 86vw);
+        height: 100vh;
+        height: 100dvh;
+        box-sizing: border-box;
         flex-direction: column;
-        align-items: 100px;
-        padding: 100px;
-        background: var(--white-color);
-        transition: left 0.2s ease;
+        align-items: stretch;
+        gap: 8px;
+        padding: 88px 22px 24px;
+        overflow-y: auto;
+        background: #1e2d41;
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.25);
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        z-index: 1002;
     }
 
     body.show-mobile-menu .navbar .nav-menu {
-        left: 0;
+        transform: translateX(0);
     }
 
     .navbar .nav-menu .nav-link {
-        color: var(--dark-color);
+        color: #ffffff;
         display: block;
-        margin-top: 17px;
-        font-size: var(--font-size-1);
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 8px;
+        padding: 12px 14px;
+        font-size: var(--font-size-m);
+    }
 
+    .navbar .nav-menu .nav-link:hover,
+    .navbar .nav-menu .nav-link:focus-visible {
+        background: #6aa6ff;
+        color: #1e2d41;
+    }
+
+    .navbar .nav-menu .nav-btn {
+        width: 100%;
+        text-align: left;
+        margin-top: 8px;
+    }
+
+    .navbar #menu-close-button {
+        color: #6aa6ff;
+        z-index: 1003;
+    }
+
+    header {
+        background: #1e2d41;
+        border-bottom: 2px solid #6aa6ff;
+    }
+
+    header .navbar {
+        background: #1e2d41;
     }
 
     .frumusete-section .section-content {
@@ -2915,6 +2949,31 @@ section.mapa iframe {
     }
 }
 @media screen and (max-width: 760px) {
+    /* Pe telefoane nu afișăm previzualizarea care se deschide prin hover. */
+    .navbar .cosulet .cart-hover-preview {
+        display: none !important;
+    }
+
+    header {
+        background: #1e2d41;
+    }
+
+    header .navbar {
+        background: #1e2d41;
+        padding: 14px 16px;
+    }
+
+    .navbar .nav-menu {
+        width: min(320px, 88vw);
+        max-width: 100vw;
+        padding: 82px 20px 24px;
+    }
+
+    .navbar .nav-menu .cosulet {
+        width: 100%;
+        margin-top: 10px;
+    }
+
     .contact-section {
         padding: 42px 18px;
     }
