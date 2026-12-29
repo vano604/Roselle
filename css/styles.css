@@ -2981,3 +2981,19 @@ section.mapa iframe {
         width: min(300px, calc(100vw - 36px));
     }
 }
+
+
+.navbar .cosulet .cart-preview-open {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #5b1014;
+    color: #fff;
+    font: 600 12px "Poppins", sans-serif;
+    cursor: pointer;
+}
+.navbar .cosulet .cart-preview-open:hover {
+    background: #750f23;
+}
