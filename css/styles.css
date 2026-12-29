@@ -2997,3 +2997,44 @@ section.mapa iframe {
 .navbar .cosulet .cart-preview-open:hover {
     background: #750f23;
 }
+
+
+@media screen and (max-width: 1100px) {
+    .navbar .nav-menu {
+        width: min(320px, 86vw);
+        padding: 88px 26px 28px;
+        box-sizing: border-box;
+        align-items: stretch;
+        overflow-y: auto;
+    }
+    .navbar .nav-menu .nav-intem {
+        width: 100%;
+    }
+    .navbar .nav-menu .nav-link,
+    .navbar .nav-menu .nav-btn {
+        width: 100%;
+        text-align: left;
+    }
+    .navbar .nav-menu .cosulet {
+        margin: 8px 0;
+    }
+}
+@media screen and (max-width: 760px) {
+    .contact-section {
+        padding: 42px 18px;
+    }
+    .contact-section .section-content {
+        width: 100%;
+        gap: 22px;
+        align-items: stretch;
+    }
+    section.contact-section .section-content > ul,
+    section.contact-section .section-content > form {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+    }
+    .contact-section .contact-form .form-input {
+        font-size: 14px;
+    }
+}
